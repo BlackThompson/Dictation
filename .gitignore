@@ -8,8 +8,11 @@
 # testing
 /coverage
 
-# production
+# production build
 /build
+
+# Electron build output
+/dist
 
 # misc
 .DS_Store
@@ -17,7 +20,21 @@
 .env.development.local
 .env.test.local
 .env.production.local
+*.local
 
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+
+# sample/test audio files
+public/sample-audio.mp3

@@ -1,46 +1,135 @@
-# Getting Started with Create React App
+# 🎯 智能感应听写助手
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+一款采用苹果风格设计的现代化听写工具，通过鼠标悬停自动切换功能模式，让听写工作更高效、更优雅。
 
-## Available Scripts
+## ✨ 核心特性
 
-In the project directory, you can run:
+### 🎵 智能音频控制
+- **悬停激活**: 鼠标悬停在音频区域时，键盘自动切换为音频控制模式
+- **文件上传**: 支持拖拽或点击上传本地音频文件（MP3, WAV, M4A等格式）
+- **便捷操作**: 
+  - `空格键` - 播放/暂停
+  - `左右方向键` - 快退/快进5秒
+  - `上下方向键` - 调节音量
+- **实时反馈**: 显示播放状态、时间进度、文件名等信息
+- **苹果风格**: 现代化的毛玻璃效果和圆角设计
 
-### `npm start`
+### 📝 智能编辑模式
+- **无缝切换**: 鼠标移入编辑区域时，键位自动恢复文字编辑功能
+- **Typora风格**: 支持类似Typora的Markdown即时渲染和内联编辑
+- **多视图模式**: 即时渲染、源码编辑、预览模式、分屏视图四种模式
+- **现代UI**: 采用苹果风格的分段控件和状态指示器
+- **语法高亮**: 支持GitHub Flavored Markdown语法
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### 🔄 上下文感知
+- **智能识别**: 自动检测鼠标位置，无需手动切换模式
+- **状态指示**: 顶部状态栏实时显示当前激活的功能模式
+- **防冲突**: 在文本输入框中时自动禁用快捷键，避免误操作
+- **左右分栏**: 音频控制区域和编辑区域完美分离
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 🚀 快速开始
 
-### `npm test`
+### 安装依赖
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 启动开发服务器
+```bash
+npm start
+```
+应用将在 [http://localhost:3000](http://localhost:3000) 中启动
 
-### `npm run build`
+### 构建生产版本
+```bash
+npm run build
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠️ 技术栈
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- **前端框架**: React 18 + TypeScript
+- **样式方案**: Styled Components
+- **Markdown渲染**: react-markdown + remark-gfm
+- **状态管理**: React Hooks
+- **构建工具**: Create React App
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📁 项目结构
 
-### `npm run eject`
+```
+src/
+├── components/
+│   ├── AudioPlayer.tsx      # 音频播放器组件
+│   └── MarkdownEditor.tsx   # Markdown编辑器组件
+├── hooks/
+│   └── useKeyboardHandler.ts # 键盘事件处理Hook
+├── App.tsx                  # 主应用组件
+└── index.tsx               # 应用入口
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 🎯 使用指南
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 音频控制模式
+1. 将鼠标悬停在音频播放区域
+2. 使用以下快捷键：
+   - `空格` - 播放/暂停音频
+   - `←` - 快退5秒
+   - `→` - 快进5秒
+   - `↑` - 增加音量
+   - `↓` - 减少音量
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### 编辑模式
+1. 将鼠标悬停在Markdown编辑区域
+2. 正常使用空格键和方向键进行文字编辑
+3. 切换视图模式：
+   - **源码** - 显示Markdown源码
+   - **预览** - 显示渲染后的效果
+   - **分割** - 同时显示源码和预览
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### 智能切换
+- 系统会根据鼠标位置自动切换功能模式
+- 右上角状态指示器显示当前模式
+- 在文本输入框中时，快捷键自动禁用
 
-## Learn More
+## 🎨 自定义配置
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 音频文件
+将音频文件放置在 `public/` 目录下，并在 `App.tsx` 中更新文件路径：
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```tsx
+<AudioPlayer
+  ref={audioRef}
+  onHoverStateChange={setIsAudioHovered}
+  audioSrc="/your-audio-file.mp3"  // 更新为你的音频文件路径
+/>
+```
+
+### 样式定制
+所有组件使用 Styled Components，可以轻松自定义样式。
+
+## 📝 开发说明
+
+### 添加新功能
+1. 在相应的组件文件中添加功能代码
+2. 如需新的快捷键，在 `useKeyboardHandler.ts` 中添加处理逻辑
+3. 更新组件的TypeScript接口定义
+
+### 键盘事件处理
+键盘事件处理逻辑位于 `hooks/useKeyboardHandler.ts`：
+- 根据鼠标悬停状态决定键位功能
+- 自动检测输入框状态，避免干扰正常输入
+- 支持扩展更多快捷键功能
+
+## 🐛 常见问题
+
+### Q: 音频文件无法播放？
+A: 确保音频文件格式受浏览器支持（推荐MP3/WAV），并检查文件路径是否正确。
+
+### Q: 快捷键不生效？
+A: 检查鼠标是否悬停在对应区域，确保不在输入框内操作。
+
+### Q: Markdown渲染异常？
+A: 检查Markdown语法是否正确，确保安装了相关依赖。
+
+---
+
+**享受高效的听写体验！** 🚀
